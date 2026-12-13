@@ -6,7 +6,7 @@ using Avalonia.Media;
 using Avalonia.Svg.Skia;
 using Xunit;
 
-namespace SkyCD.Imaging.Tests;
+namespace SkyCD.Imaging.Tests.Rendering;
 
 public sealed class ArtworkRendererTests
 {

@@ -9,6 +9,7 @@ using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Svg.Skia;
+using SkyCD.Imaging.Rendering.Exceptions;
 
 namespace SkyCD.Imaging;
 
