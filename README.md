@@ -21,3 +21,14 @@ stable key. Include any size or theme variant in the key. Cached images are
 shared and should be kept alive for the lifetime of the application.
 
 Install `SkyCD.Avalonia.Imaging` from the SkyCD GitHub Packages feed.
+
+## Build and test
+
+From the repository root, using the .NET 10 SDK:
+
+```sh
+dotnet restore --locked-mode
+dotnet build -c Release --no-restore
+dotnet test -c Release --no-build
+dotnet pack src/SkyCD.Avalonia.Imaging -c Release --no-build -o artifacts
+```
