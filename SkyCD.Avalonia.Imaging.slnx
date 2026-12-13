@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SkyCD.Avalonia.Imaging/SkyCD.Avalonia.Imaging.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SkyCD.Avalonia.Imaging.Tests/SkyCD.Avalonia.Imaging.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -17,14 +17,13 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
-      - run: dotnet restore tests/SkyCD.Avalonia.Imaging.Tests --locked-mode
-      - run: dotnet format SkyCD.Avalonia.Imaging.csproj --verify-no-changes --no-restore --verbosity minimal
-      - run: dotnet format tests/SkyCD.Avalonia.Imaging.Tests/SkyCD.Avalonia.Imaging.Tests.csproj --verify-no-changes --no-restore --verbosity minimal
-      - run: dotnet test tests/SkyCD.Avalonia.Imaging.Tests -c Release --no-restore
-      - run: dotnet pack SkyCD.Avalonia.Imaging.csproj -c Release --no-restore -o artifacts
+      - run: dotnet restore SkyCD.Avalonia.Imaging.slnx --locked-mode
+      - run: dotnet format SkyCD.Avalonia.Imaging.slnx --verify-no-changes --no-restore --verbosity minimal
+      - run: dotnet test SkyCD.Avalonia.Imaging.slnx -c Release --no-restore
+      - run: dotnet pack src/SkyCD.Avalonia.Imaging/SkyCD.Avalonia.Imaging.csproj -c Release --no-restore -o artifacts
       - name: Verify release tag
         if: github.ref_type == 'tag'
-        run: test "$GITHUB_REF_NAME" = "v$(dotnet msbuild SkyCD.Avalonia.Imaging.csproj -getProperty:PackageVersion)"
+        run: test "$GITHUB_REF_NAME" = "v$(dotnet msbuild src/SkyCD.Avalonia.Imaging/SkyCD.Avalonia.Imaging.csproj -getProperty:PackageVersion)"
       - uses: actions/upload-artifact@v7
         if: github.ref_type == 'tag'
         with:
