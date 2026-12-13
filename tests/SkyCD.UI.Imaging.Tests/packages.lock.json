@@ -257,7 +257,7 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
-      "skycd.avalonia.imaging": {
+      "skycd.ui.imaging": {
         "type": "Project",
         "dependencies": {
           "Avalonia": "[12.1.6, )",

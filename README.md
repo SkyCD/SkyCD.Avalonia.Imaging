@@ -1,4 +1,4 @@
-# SkyCD.Avalonia.Imaging
+# SkyCD.UI.Imaging
 
 Load SVG artwork and encoded bitmap images in Avalonia on .NET 10. The
 package accepts markup and streams from any source.
@@ -20,7 +20,7 @@ Use `GetOrLoad(source, name, loader)` to share long-lived artwork under a
 stable key. Include any size or theme variant in the key. Cached images are
 shared and should be kept alive for the lifetime of the application.
 
-Install `SkyCD.Avalonia.Imaging` from the SkyCD GitHub Packages feed.
+Install `SkyCD.UI.Imaging` from the SkyCD GitHub Packages feed.
 
 ## Build and test
 
@@ -30,5 +30,5 @@ From the repository root, using the .NET 10 SDK:
 dotnet restore --locked-mode
 dotnet build -c Release --no-restore
 dotnet test -c Release --no-build
-dotnet pack src/SkyCD.Avalonia.Imaging -c Release --no-build -o artifacts
+dotnet pack src/SkyCD.UI.Imaging -c Release --no-build -o artifacts
 ```
