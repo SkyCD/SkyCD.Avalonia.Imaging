@@ -20,6 +20,10 @@ Use `GetOrLoad(source, name, loader)` to share long-lived artwork under a
 stable key. Include any size or theme variant in the key. Cached images are
 shared and should be kept alive for the lifetime of the application.
 
+For Avalonia bindings backed by encoded `byte[]` values, use the one-way
+`SkyCD.Imaging.Converters.BitmapBytesConverter`. Its `Decode` method also
+accepts byte arrays from code. Missing or unreadable data returns `null`.
+
 Install `SkyCD.UI.Imaging` from the SkyCD GitHub Packages feed.
 
 ## Build and test
