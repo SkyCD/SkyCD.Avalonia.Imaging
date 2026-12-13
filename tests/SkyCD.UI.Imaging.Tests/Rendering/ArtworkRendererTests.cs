@@ -4,21 +4,14 @@ using System.Text;
 using Avalonia;
 using Avalonia.Media;
 using Avalonia.Svg.Skia;
+using SkyCD.Imaging.Tests.Fixtures;
 using Xunit;
 
 namespace SkyCD.Imaging.Tests.Rendering;
 
+[Collection(nameof(AvaloniaRenderingFixture))]
 public sealed class ArtworkRendererTests
 {
-    static ArtworkRendererTests()
-    {
-        var builder = AppBuilder.Configure<Application>()
-            .UseStandardRuntimePlatformSubsystem()
-            .UseSkia();
-        builder.RuntimePlatformServicesInitializer?.Invoke();
-        builder.RenderingSubsystemInitializer?.Invoke();
-    }
-
     [Fact]
     public void FlatArtworkPreservesCanvasAndPaintOrder()
     {
