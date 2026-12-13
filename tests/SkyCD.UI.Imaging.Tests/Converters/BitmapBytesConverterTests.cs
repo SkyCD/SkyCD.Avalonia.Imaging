@@ -16,8 +16,7 @@ public sealed class BitmapBytesConverterTests
     [Fact]
     public void ConvertsEncodedPngToBitmap()
     {
-        var bytes = Convert.FromBase64String(
-            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==");
+        var bytes = Convert.FromBase64String(TestImages.PngBase64);
 
         using var bitmap = Assert.IsType<Bitmap>(converter.Convert(bytes, typeof(Bitmap), null, CultureInfo.InvariantCulture));
 

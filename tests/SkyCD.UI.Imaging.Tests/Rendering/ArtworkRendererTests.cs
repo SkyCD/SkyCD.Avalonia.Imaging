@@ -47,6 +47,45 @@ public sealed class ArtworkRendererTests
     }
 
     [Fact]
+    public void FlatSvgUsesViewBoxAndInheritsColorAndFillRule()
+    {
+        var svg = """
+            <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"
+                 style="flex:none;line-height:1" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
+              <title>Example</title>
+              <path d="M1 1h12v12H1z M4 4h6v6H4z" clip-rule="evenodd"/>
+              <path d="M19 19h2v2h-2z" fill="#123456"/>
+            </svg>
+            """;
+        using var stream = new MemoryStream(Encoding.UTF8.GetBytes(svg));
+
+        var image = ArtworkRenderer.TryLoadFlatSvg(stream, Colors.White);
+
+        Assert.NotNull(image);
+        var drawing = Assert.IsType<DrawingGroup>(image.Drawing);
+        Assert.Equal(new Size(24, 24), image.Size);
+        Assert.Equal(3, drawing.Children.Count);
+        AssertFill(drawing.Children[1], Colors.White);
+        AssertFill(drawing.Children[2], Color.Parse("#123456"));
+        var layer = Assert.IsType<GeometryDrawing>(drawing.Children[1]);
+        Assert.True(layer.Geometry!.FillContains(new Point(2, 2)));
+        Assert.False(layer.Geometry.FillContains(new Point(6, 6)));
+        Assert.True(stream.CanRead);
+    }
+
+    [Theory]
+    [InlineData("<svg")]
+    [InlineData("""<svg viewBox="0 0 24 24" style="opacity:.5"><path d="M1 1h6v6z" fill="#123456"/></svg>""")]
+    [InlineData("""<svg viewBox="0 0 24 24"><path d="M1 1h6v6z" fill="currentColor"/></svg>""")]
+    public void FlatSvgReturnsNullWhenItCannotPreserveAppearance(string svg)
+    {
+        using var stream = new MemoryStream(Encoding.UTF8.GetBytes(svg));
+
+        Assert.Null(ArtworkRenderer.TryLoadFlatSvg(stream));
+        Assert.True(stream.CanRead);
+    }
+
+    [Fact]
     public void CacheDistinguishesCollectionsWithTheSameAssetName()
     {
         const string name = "shared-name";
@@ -61,8 +100,7 @@ public sealed class ArtworkRendererTests
     [Fact]
     public void LoadsBitmapAndLeavesStreamOpen()
     {
-        using var stream = new MemoryStream(Convert.FromBase64String(
-            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg=="));
+        using var stream = new MemoryStream(Convert.FromBase64String(TestImages.PngBase64));
         using var bitmap = ArtworkRenderer.LoadBitmap(stream);
 
         Assert.Equal(new PixelSize(1, 1), bitmap.PixelSize);
