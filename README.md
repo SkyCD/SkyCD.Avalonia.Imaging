@@ -99,7 +99,7 @@ The workflow runs on `ubuntu-latest` only, with no operating-system matrix, on p
 - Run `dotnet format SkyCD.UI.Imaging.slnx --verify-no-changes` before committing.
 - A new NuGet dependency must pass the SkyCD license gate, which accepts permissive licenses and rejects GPL, LGPL, AGPL, SSPL-1.0, and CC-BY-NC: https://github.com/SkyCD/SkyCD/blob/main/docs/legal/dependency-policy.md.
 
-This repository is licensed under the MIT license in `LICENSE`, and the packaged `.nupkg` carries both
+The packaged `.nupkg` carries both
 `README.md` and `LICENSE`.
 
 ## Third-party licenses
