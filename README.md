@@ -16,16 +16,13 @@ SkyCD.UI.Imaging is what lets an [Avalonia](https://github.com/AvaloniaUI/Avalon
 
 ## Installation
 
-### From the SkyCD NuGet feed
+### From NuGet.org
 
-The package is published to GitHub Packages when a tag is pushed. GitHub Packages asks for a token with the `read:packages` scope even for public packages, so pass one when adding the source. In a `NuGet.Config`, map the source with a `packageSourceMapping` entry for the pattern `SkyCD.*` so the feed is not queried for unrelated packages.
-
-```powershell
-dotnet nuget add source https://nuget.pkg.github.com/SkyCD/index.json --name skycd
-dotnet add package SkyCD.UI.Imaging --version 0.1.2
+```sh
+dotnet add package SkyCD.UI.Imaging --version 0.1.3
 ```
 
-The package is named `SkyCD.UI.Imaging`, but the code it ships lives in the `SkyCD.Imaging` namespace.
+The package is published through NuGet.org Trusted Publishing.
 
 ### From source
 
@@ -88,7 +85,7 @@ dotnet test SkyCD.UI.Imaging.slnx -c Release --no-restore
 dotnet pack src/SkyCD.UI.Imaging/SkyCD.UI.Imaging.csproj -c Release --no-restore -o artifacts
 ```
 
-The workflow runs on `ubuntu-latest` only, with no operating-system matrix, on pull requests and on pushes to `main` and to `v*` tags, after `actions/setup-dotnet@v6` installs the .NET SDK version the workflow pins; the repository has no `global.json`. The workflow never runs `dotnet build`, because `dotnet test` builds first; `dotnet build SkyCD.UI.Imaging.slnx -c Release` on its own is also fine. Tests use xUnit (`xunit` 2.9.3, `Microsoft.NET.Test.Sdk` 18.11.0) in `tests/SkyCD.UI.Imaging.Tests` and cover 11 test methods, 7 `[Fact]` and 4 `[Theory]`. Each test class carries `[Collection(nameof(AvaloniaRenderingFixture))]`, and that fixture builds an `AppBuilder` with `UseStandardRuntimePlatformSubsystem()` and `UseSkia()` and calls the initializers directly, so the suite needs no `Avalonia.Headless` package but does need Skia's native assets at run time. There is no `Directory.Build.props`, so no shared `TreatWarningsAsErrors` or analyzer setting applies; `Nullable` is enabled in the library project, and `RestorePackagesWithLockFile` is set in both project files, which is why each commits a `packages.lock.json` for the `--locked-mode` restore above. Two further gates run on a tag: the tag name must equal `v$(dotnet msbuild src/SkyCD.UI.Imaging/SkyCD.UI.Imaging.csproj -getProperty:PackageVersion)`, and the `publish` job then pushes `artifacts/*.nupkg` to `https://nuget.pkg.github.com/SkyCD/index.json` with `--skip-duplicate`. The workflow has no license, SBOM, or vulnerability scan step.
+The workflow runs on Linux, Windows and macOS ARM64 on pull requests and on pushes to `main` and to `v*` tags, after `actions/setup-dotnet@v6` installs the .NET SDK version the workflow pins; the repository has no `global.json`. The workflow never runs `dotnet build`, because `dotnet test` builds first; `dotnet build SkyCD.UI.Imaging.slnx -c Release` on its own is also fine. Tests use xUnit (`xunit` 2.9.3, `Microsoft.NET.Test.Sdk` 18.11.0) in `tests/SkyCD.UI.Imaging.Tests` and cover 11 test methods, 7 `[Fact]` and 4 `[Theory]`. Each test class carries `[Collection(nameof(AvaloniaRenderingFixture))]`, and that fixture builds an `AppBuilder` with `UseStandardRuntimePlatformSubsystem()` and `UseSkia()` and calls the initializers directly, so the suite needs no `Avalonia.Headless` package but does need Skia's native assets at run time. There is no `Directory.Build.props`, so no shared `TreatWarningsAsErrors` or analyzer setting applies; `Nullable` is enabled in the library project, and `RestorePackagesWithLockFile` is set in both project files, which is why each commits a `packages.lock.json` for the `--locked-mode` restore above. Two further gates run on a tag: the tag name must equal `v$(dotnet msbuild src/SkyCD.UI.Imaging/SkyCD.UI.Imaging.csproj -getProperty:PackageVersion)`, and the `publish` job then pushes `artifacts/*.nupkg` to `https://api.nuget.org/v3/index.json` with `--skip-duplicate`. The workflow has no license, SBOM, or vulnerability scan step.
 
 ## Contributing
 
