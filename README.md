@@ -50,6 +50,8 @@ IImage icon = ArtworkRenderer.GetOrLoad("lobe", "figma", // one shared image per
     () => ArtworkRenderer.LoadSvg(svgMarkup));
 ```
 
+Draw a single-colour SVG flat with a tint:
+
 ```csharp
 using System.IO;
 using Avalonia.Media;
@@ -58,6 +60,8 @@ using SkyCD.Imaging;
 using var stream = File.OpenRead("checkmark.svg");
 DrawingImage? tinted = ArtworkRenderer.TryLoadFlatSvg(stream, currentColor: Colors.White);
 ```
+
+Decode embedded bitmap data:
 
 ```csharp
 using System.Globalization;
@@ -72,7 +76,13 @@ var converter = new BitmapBytesConverter();                       // one-way IVa
 object? bitmap = converter.Convert(encodedBytes, typeof(Bitmap), null, CultureInfo.InvariantCulture);
 ```
 
-The caller owns every stream and every `Bitmap`: `LoadSvg` and `LoadBitmap` leave a supplied stream open, and a returned bitmap has to be disposed. `LoadBitmap` reports a decode that produced no pixels as `InvalidDataException` after disposing the bitmap, and `TryLoadEmbedded` and `BitmapBytesConverter.Decode` catch that and answer `null`. `LoadSvg` throws `XmlException` for markup that is not valid XML, while `TryLoadFlatSvg` renders in viewBox coordinates, uses its tint argument for `currentColor` fills, and returns `null` when an SVG cannot be drawn flat: a `rect` or `g` element, a stroke, a transform, or a `currentColor` fill with no tint supplied. `GetOrLoad` is thread-safe, runs its loader once per key, never evicts, and hands out shared images, so a key has to include any size or theme variant. `BitmapBytesConverter` is one-way: `ConvertBack` throws `NotSupportedException`, `Convert` returns `null` for a value that is not a byte array, and the culture argument is not read. Everything needs an Avalonia application using the Skia backend, and none of the methods are asynchronous or take a cancellation token. The SVG geometry reader `SvgGeometryRenderer` and its `UnsupportedSvgArtworkException` are `internal`, so the members shown in this section are the whole surface.
+- The caller owns every stream and every `Bitmap`: `LoadSvg` and `LoadBitmap` leave a supplied stream open, and a returned bitmap has to be disposed.
+- `LoadBitmap` reports a decode that produced no pixels as `InvalidDataException` after disposing the bitmap, and `TryLoadEmbedded` and `BitmapBytesConverter.Decode` catch that and answer `null`.
+- `LoadSvg` throws `XmlException` for markup that is not valid XML.
+- `TryLoadFlatSvg` renders in viewBox coordinates, uses its tint argument for `currentColor` fills, and returns `null` when an SVG cannot be drawn flat: a `rect` or `g` element, a stroke, a transform, or a `currentColor` fill with no tint supplied.
+- `GetOrLoad` is thread-safe, runs its loader once per key, never evicts and hands out shared images, so a key has to include any size or theme variant.
+- `BitmapBytesConverter` is one-way: `ConvertBack` throws `NotSupportedException`, `Convert` returns `null` for a value that is not a byte array, and the culture argument is not read.
+- Everything needs an Avalonia application using the Skia backend, and none of the methods are asynchronous or take a cancellation token.
 
 ## Testing & Quality
 
